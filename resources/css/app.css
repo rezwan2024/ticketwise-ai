@@ -1,0 +1,198 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── CSS custom properties ─────────────────────────────────── */
+:root {
+  --accent:          #E07B39;
+  --accent-hover:    #C96B2A;
+  --accent-light:    #FDF4EE;
+  --accent-bg:       rgba(224, 123, 57, 0.10);
+  --nav-bg:          #ffffff;
+  --nav-hover:       #FAF6F2;
+  --nav-active:      #FDF4EE;
+  --bg-primary:      #ffffff;
+  --bg-secondary:    #FAF6F2;
+  --bg-tertiary:     #F2EBE3;
+  --text-primary:    #1A1A1A;
+  --text-secondary:  #5C5249;
+  --text-tertiary:   #9C8878;
+  --border:          #E8DDD4;
+  --border-light:    #F2EBE3;
+  --success:         #1a8a56;
+  --success-bg:      #eaf8f0;
+  --success-text:    #0a5c38;
+  --warning:         #b86e0a;
+  --warning-bg:      #fef6e6;
+  --warning-text:    #7a4606;
+  --danger:          #d42b2b;
+  --danger-bg:       #fdf0f0;
+  --danger-text:     #8b1a1a;
+  --purple:          #8B5CF6;
+  --purple-bg:       #f5f0ff;
+  --purple-text:     #5b21b6;
+  --radius:          8px;
+  --radius-lg:       12px;
+  --shadow-sm:       0 1px 3px rgba(26, 16, 8, 0.06);
+  --shadow-md:       0 3px 12px rgba(26, 16, 8, 0.09);
+  --font:            'Inter', -apple-system, ui-sans-serif, sans-serif;
+  --mono:            'JetBrains Mono', ui-monospace, monospace;
+  --serif:           'Lora', 'Georgia', ui-serif, serif;
+}
+
+/* ── Box-sizing reset — Tailwind preflight already handles margin/padding normalization ── */
+#ticketwise-ai-app *,
+#ticketwise-ai-app *::before,
+#ticketwise-ai-app *::after {
+  box-sizing: border-box;
+}
+
+/* ── App container — fills WP admin content area ──────────── */
+#ticketwise-ai-app {
+  position: relative;
+  width: 100%;           /* override any WP float-layout width constraints */
+  height: calc(100vh - 32px); /* 32px = WP admin bar */
+  overflow: hidden;
+  font-family: var(--font);
+  font-size: 15px;
+  color: var(--text-primary);
+  background: var(--bg-secondary);
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* WP admin bar is 46px on screens narrower than 783px */
+@media screen and (max-width: 782px) {
+  #ticketwise-ai-app {
+    height: calc(100vh - 46px);
+  }
+}
+
+/* ── Scrollbar styling ─────────────────────────────────────── */
+#ticketwise-ai-app ::-webkit-scrollbar { width: 6px; height: 6px; }
+#ticketwise-ai-app ::-webkit-scrollbar-track { background: transparent; }
+#ticketwise-ai-app ::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 3px;
+}
+#ticketwise-ai-app ::-webkit-scrollbar-thumb:hover {
+  background: var(--text-tertiary);
+}
+
+/* ── Form controls — use accent color instead of browser default blue ─
+   WP 6.x sets accent-color on * via its admin theme; !important overrides it */
+#ticketwise-ai-app input[type="checkbox"],
+#ticketwise-ai-app input[type="radio"] {
+  accent-color: var(--accent) !important;
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+/* ── Card hover shadow — matches .card:hover in the prototype ──────── */
+#ticketwise-ai-app .tw-card {
+  background: var(--bg-primary);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 18px;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.2s ease;
+}
+#ticketwise-ai-app .tw-card:hover {
+  box-shadow: 0 4px 14px rgba(13, 27, 62, 0.10);
+}
+
+/* ── Sidebar transition ────────────────────────────────────── */
+.sidebar-fade-enter-active,
+.sidebar-fade-leave-active {
+  transition: opacity 0.18s ease;
+}
+.sidebar-fade-enter-from,
+.sidebar-fade-leave-to {
+  opacity: 0;
+}
+
+/* ── Phase 4: Responsive utilities ────────────────────────── */
+
+/* Table overflow — all tables get horizontal scroll on narrow viewports */
+#ticketwise-ai-app .tw-table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Auto-wrap any bare table inside a card on tablet */
+@media (max-width: 1279px) {
+  #ticketwise-ai-app .tw-card table,
+  #ticketwise-ai-app .ac-section table,
+  #ticketwise-ai-app .card table {
+    min-width: 600px;
+  }
+  #ticketwise-ai-app .tw-card,
+  #ticketwise-ai-app .ac-section,
+  #ticketwise-ai-app .card {
+    overflow-x: auto;
+  }
+}
+
+/* Responsive dashboard/agents grid helpers */
+.tw-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+}
+@media (max-width: 1279px) {
+  .tw-grid-5 { grid-template-columns: repeat(3, 1fr); }
+}
+@media (max-width: 767px) {
+  .tw-grid-5 { grid-template-columns: repeat(2, 1fr); }
+}
+
+.tw-grid-3 {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+@media (max-width: 1279px) {
+  .tw-grid-3 { grid-template-columns: repeat(2, 1fr); }
+}
+@media (max-width: 767px) {
+  .tw-grid-3 { grid-template-columns: 1fr; }
+}
+
+/* 2-col chart row → stacked on tablet */
+.tw-grid-charts {
+  display: grid;
+  gap: 14px;
+  grid-template-columns: 1.5fr 1fr;
+}
+@media (max-width: 1279px) {
+  .tw-grid-charts { grid-template-columns: 1fr; }
+}
+
+/* Collapsible sidebar toggle button (PROD + TaskList) */
+.tw-sidebar-toggle {
+  display: none;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--bg-primary);
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: var(--font);
+  transition: background .15s;
+  flex-shrink: 0;
+}
+.tw-sidebar-toggle:hover { background: var(--bg-secondary); }
+@media (max-width: 1279px) {
+  .tw-sidebar-toggle { display: flex; }
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }

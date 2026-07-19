@@ -1,9 +1,7 @@
 node_modules/
-vendor/
 test-results/
 .playwright-cli/
 .claude/
-dist/
 *.log
 .DS_Store
 
