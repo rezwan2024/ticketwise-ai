@@ -1,0 +1,17 @@
+node_modules/
+vendor/
+test-results/
+.playwright-cli/
+.claude/
+dist/
+*.log
+.DS_Store
+
+# Planning docs — not part of plugin source
+CLAUDE.md
+plan.md
+progress.md
+requirements.md
+database.md
+security.md
+ticketwise-updated__25_.html
