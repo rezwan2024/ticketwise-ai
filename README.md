@@ -4,6 +4,10 @@
 
 Ticketwise AI is a WordPress plugin that helps support engineers manage, analyse, and resolve support tickets faster using AI assistance.
 
+## Screenshot
+
+![System prompts](assets/system-prompts.png)
+
 ## Branches
 
 | Branch | Purpose |
